@@ -1,0 +1,1 @@
+(() => { const p=new URLSearchParams(location.search); if(p.has('error')) document.getElementById('loginError').classList.remove('d-none'); if(p.has('logout')) document.getElementById('logoutMessage').classList.remove('d-none'); })();
