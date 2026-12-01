@@ -1,7 +1,12 @@
 
 
 Live Website Link:https://hostel-management-system-i2fd.onrender.com
-![Login Page](./screenshots/login.png)
+
+
+## Screenshots
+
+### Login Page
+![Login Page](./pictures/screenshots/login.png)
 
 
 ## 1. Project Overview
