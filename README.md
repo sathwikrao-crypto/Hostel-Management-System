@@ -70,7 +70,7 @@ The system manages the following information:
 1. Clone this repository:
 
    ```
-   git clone https://github.com/<your-username>/<your-repository-name>.git
+   git clone https://github.com/sathwikrao-crypto/Hostel-Management-System.git
    ```
 
 2. Open the project in Eclipse / Spring Tool Suite (**File > Import > Existing Maven Projects**).
@@ -87,7 +87,7 @@ The system manages the following information:
 
    | Email | Password |
    |-------|----------|
-   | `admin@hostel.com` | `HostelAdmin@123` |
+   | `admin@hostel.com` | `hostel@123` |
 
 > These are demo credentials for evaluation only. Change them with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables before real use.
 
@@ -132,5 +132,5 @@ Deployed Website: [https://hostel-management-system-i2fd.onrender.com/login.html
 
 ## Author Details
 
-**Name:** YOUR FULL NAME
-**USN / Roll Number:** YOUR USN
+**Name:** SATHWIK S RAO
+**USN / Roll Number:** 4AL24CS179
