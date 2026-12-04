@@ -686,6 +686,7 @@ function init() {
     deleteModal = new bootstrap.Modal($('deleteModal'));
 
     $('addStudentBtn').addEventListener('click', openAddStudentModal);
+	$('studentForm').addEventListener('submit', saveStudent);
     $('logoutBtn').addEventListener('click', async () => {
         try { await fetch('/logout', { method: 'POST', credentials: 'same-origin' }); }
         finally { window.location.replace('/login.html?logout'); }
