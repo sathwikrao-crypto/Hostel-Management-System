@@ -477,8 +477,13 @@ function validateForm() {
     const name = $('studentName').value.trim();
     const date = $('admissionDate').value;
 
-    if (!name) errors.studentName = 'Student name is required';
-    else if (name.length > 100) errors.studentName = 'Student name cannot exceed 100 characters';
+	if (!name) {
+	    errors.studentName = 'Student name is required';
+	} else if (!/^[A-Za-z ]+$/.test(name)) {
+	    errors.studentName = 'Only alphabets and spaces are allowed';
+	} else if (name.length > 100) {
+	    errors.studentName = 'Student name cannot exceed 100 characters';
+	}
 
     if (!$('block').value) errors.block = 'Select a block';
     else if (!ROOM_PATTERN.test($('roomNumber').value)) errors.roomNumber = 'Select a room';
@@ -685,9 +690,14 @@ function init() {
         try { await fetch('/logout', { method: 'POST', credentials: 'same-origin' }); }
         finally { window.location.replace('/login.html?logout'); }
     });
-    $('studentForm').addEventListener('submit', saveStudent);
+	// Remove invalid characters from Student Name while typing
+	$('studentName').addEventListener('input', function () {
+	    this.value = this.value.replace(/[^A-Za-z ]/g, '');
+	    setFieldError('studentName', '');
+	});
     // Remove a field's error message as soon as the user changes it
-    FORM_FIELDS.forEach((field) => $(field).addEventListener('input', () => setFieldError(field, '')));
+	FORM_FIELDS.filter((field) => field !== 'studentName')
+	.forEach((field) => $(field).addEventListener('input', () => setFieldError(field, '')));
     $('totalFees').addEventListener('input', calculatePendingFeesPreview);
     $('feesPaid').addEventListener('input', calculatePendingFeesPreview);
     $('studentModal').addEventListener('shown.bs.modal', () => $('studentName').focus());
