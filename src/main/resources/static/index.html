@@ -195,7 +195,15 @@
                 <div class="alert alert-danger d-none" id="formError" role="alert"></div>
                 <div class="mb-3">
                     <label class="form-label" for="studentName">Student Name</label>
-                    <input type="text" class="form-control" id="studentName" maxlength="100" autocomplete="off">
+					
+					<input type="text"
+					       class="form-control"
+					       id="studentName"
+					       maxlength="100"
+					       autocomplete="off"
+					       pattern="[A-Za-z ]+"
+					       title="Only alphabets and spaces are allowed"
+					       required>
                     <div class="invalid-feedback" id="studentNameError"></div>
                 </div>
                 <div class="row">
